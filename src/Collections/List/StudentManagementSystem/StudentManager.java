@@ -1,6 +1,7 @@
 package Collections.List.StudentManagementSystem;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class StudentManager {
@@ -56,6 +57,26 @@ public class StudentManager {
 
 //    Safe remove usng Iterator (Avods concurent Modification Exception)
 
+    public void removeFailedStudent(int minMarks){
+        Iterator<Student> itr = students.iterator();
+
+        int removedCount = 0;
+
+        while(itr.hasNext()){
+            Student s = itr.next();
+            if(s.getMarks() < minMarks){
+                itr.remove();
+                removedCount++;
+            }
+        }
+        System.out.println(removedCount+" students removed with less than "+minMarks);
+    }
+
+//    Export to list to fixed Student[] args
+
+    public Student[] exportToArray(){
+        return students.toArray(new Student[0]);
+    }
 
 
 
