@@ -15,13 +15,18 @@ public class ContainsDuplicate {
         HashSet<Integer> hs = new HashSet<>();
 
         for(int i=0; i<arr.length; i++){
-            hs.add(arr[i]);
+//            hs.add(arr[i]);
+            if(!hs.add(arr[i])){
+                System.out.println(true);
+                return;
+            }
         }
 
-        if(arr.length == hs.size()){
-            System.out.println(false);
-        }else{
-            System.out.println(true);
-        }
+//        if(arr.length == hs.size()){
+//            System.out.println(false);
+//        }else{
+//            System.out.println(true);
+//        }
+        System.out.println(false);
     }
 }
